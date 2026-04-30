@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Link Expired{% endblock %}
+
+{% block content %}
+  <div class="icon">⏰</div>
+
+  <h1>Verification Link Expired</h1>
+
+  <p>
+    This verification link is no longer valid.
+    It may have expired or already been used.
+  </p>
+
+  <p>Request a new link below — it only takes a moment.</p>
+
+  <a href="{% url 'resend_verification' %}" class="btn btn-primary">
+    Request a New Link
+  </a>
+
+  <hr class="divider" />
+
+  <a href="{% url 'submit_email' %}" class="small-link">← Back to start</a>
+{% endblock %}

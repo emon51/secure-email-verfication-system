@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Check Your Inbox{% endblock %}
+
+{% block content %}
+  <div class="icon">📬</div>
+
+  <h1>Check Your Inbox</h1>
+
+  <p>
+    We've sent a verification link to your email address.
+    Please open it and click the button to verify your account.
+  </p>
+
+  <p>
+    The link will expire in
+    <strong>{% load verification_tags %}{% settings_value "VERIFICATION_TOKEN_EXPIRY_MINUTES" %} minutes</strong>.
+  </p>
+
+  <hr class="divider" />
+
+  <p>Didn't receive it? Check your spam folder or</p>
+  <a href="{% url 'resend_verification' %}" class="btn btn-secondary">
+    Resend Verification Email
+  </a>
+{% endblock %}

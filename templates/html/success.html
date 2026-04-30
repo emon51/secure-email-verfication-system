@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Email Verified{% endblock %}
+
+{% block content %}
+  <div class="icon">✅</div>
+
+  <h1>Email Verified Successfully</h1>
+
+  <p>
+    {% if email %}
+      <strong>{{ email }}</strong> has been verified.
+    {% else %}
+      Your email address has been verified.
+    {% endif %}
+  </p>
+
+  <p>You're all set. You can now close this page.</p>
+
+  <hr class="divider" />
+
+  <a href="{% url 'submit_email' %}" class="small-link">← Verify another email</a>
+{% endblock %}

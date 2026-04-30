@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Verify Your Email</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 40px;
+      margin: 0;
+    }
+
+    .wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 8px;
+      padding: 40px;
+    }
+
+    .header {
+      text-align: center;
+      padding-bottom: 24px;
+    }
+
+    .header h2 { color: #2d2d2d; margin: 0; }
+
+    .body-text {
+      color: #555;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .body-text p { margin-bottom: 12px; }
+
+    .cta {
+      text-align: center;
+      padding: 32px 0;
+    }
+
+    .cta a {
+      background: #4f46e5;
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .footer {
+      color: #888;
+      font-size: 13px;
+    }
+
+    .footer p { margin-bottom: 8px; }
+
+    .footer a {
+      color: #4f46e5;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <div class="header">
+      <h2>Confirm Your Email Address</h2>
+    </div>
+
+    <div class="body-text">
+      <p>Hi,</p>
+      <p>
+        You requested to verify <strong>{{ email }}</strong>.
+        Click the button below to confirm your email address.
+        This link will expire in <strong>{{ expiry_minutes }} minutes</strong>.
+      </p>
+    </div>
+
+    <div class="cta">
+      <a href="{{ verification_url }}">Verify Email Address</a>
+    </div>
+
+    <div class="footer">
+      <p>Or copy and paste this link into your browser:</p>
+      <p><a href="{{ verification_url }}">{{ verification_url }}</a></p>
+      <p style="margin-top: 24px;">
+        If you did not request this, you can safely ignore this email.
+        No account has been created.
+      </p>
+    </div>
+
+  </div>
+</body>
+</html>
